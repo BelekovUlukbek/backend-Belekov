@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+    <main>
+        <h2>Проекты</h2>
+        <section>
+            <% projects.forEach(p => { %>
+                <article>
+                    <% if (p.image) { %>
+                        <img src="<%= p.image %>" alt="Проект">
+                        <% } %>
+                            <h3>
+                                <%= p.title %>
+                            </h3>
+                            <p>
+                                <%= p.description %>
+                            </p>
+                </article>
+                <% }) %>
+        </section>
+
+        <h2>Добавить проект (администратор)</h2>
+        <form id="add" action="/portfolio/add" method="POST" enctype="multipart/form-data">
+            <input name="title" placeholder="Название" required>
+            <input name="description" placeholder="Описание" required>
+            <input type="file" name="screenshot" accept="image/png,image/jpeg,image/webp" required>
+            <input id="token" placeholder="JWT администратора" required>
+            <button>Добавить</button>
+        </form>
+        <p id="result"></p>
+    </main>
+    <script src="/portfolio.js"></script>
+    <%- include('partials/footer') %>
